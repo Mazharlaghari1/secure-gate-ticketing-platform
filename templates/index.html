@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGate — Anti-Scalping Dynamic Pass Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        #reader video { object-fit: cover !important; border-radius: 1rem; }
+    </style>
+</head>
+<body class="bg-[#0b0f17] text-slate-100 min-h-screen">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-emerald-800 via-teal-700 to-cyan-800 text-center py-1.5 px-4 text-xs font-semibold tracking-wide text-emerald-100 border-b border-emerald-500/20">
+        🛡️ SecureGate™ Dynamic Protection Active — Zero Scalping, 100% Verified Entry
+    </div>
+
+    <!-- MAIN NAV BAR -->
+    <header class="border-b border-slate-800/80 bg-[#0f172a]/90 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-8">
+                <a href="/" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center text-xl shadow-lg shadow-emerald-500/20">
+                        🛡️
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">SecureGate</span>
+                        <span class="block text-[9px] text-emerald-500/80 font-bold uppercase tracking-widest -mt-1">Pass Portal</span>
+                    </div>
+                </a>
+
+                <!-- Nav Links -->
+                <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
+                    <a href="#" class="hover:text-emerald-400 transition">Concerts</a>
+                    <a href="#" class="hover:text-emerald-400 transition">Sports Pass</a>
+                    <a href="#" class="hover:text-emerald-400 transition">Expos & Tech</a>
+                    <a href="#" class="hover:text-emerald-400 transition">Gate Scanner</a>
+                </nav>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="hidden lg:flex flex-1 max-w-md relative">
+                <input type="text" placeholder="Search event, venue, or pass ID..." class="w-full bg-slate-900/90 border border-slate-800 rounded-full py-2 pl-10 pr-4 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 transition shadow-inner">
+                <span class="absolute left-3.5 top-2.5 text-slate-500 text-xs">🔍</span>
+            </div>
+
+            <!-- User Auth Profile -->
+            <div class="flex items-center gap-3">
+                {% if user %}
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-bold text-white">{{ user }}</p>
+                    <p class="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">{{ role }} Portal</p>
+                </div>
+                <a href="/" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs px-3.5 py-1.5 rounded-lg font-semibold transition text-slate-300">Sign Out</a>
+                {% else %}
+                <span class="text-xs text-slate-400 hidden sm:inline">Secure Pass Gateway</span>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+        {% if not user %}
+        <!-- SECUREGATE HERO SIGN-IN SECTION -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-10">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full">
+                    ⚡ Anti-Scalping Engine v2.0
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-none">
+                    DYNAMIC PASSES. <br><span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">ZERO TICKET SCALPING.</span>
+                </h1>
+                <p class="text-slate-400 text-sm max-w-xl leading-relaxed">
+                    SecureGate protects event tickets using 20-second dynamic OTP rotation and cryptographic QR tokens.
+                </p>
+                
+                <!-- Category Pills -->
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-4 py-2 rounded-xl">🎵 Live Concert Passes</span>
+                    <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-4 py-2 rounded-xl">🏏 Stadium Entry Passes</span>
+                    <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-4 py-2 rounded-xl">🎙️ Stage & Comedy</span>
+                    <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-4 py-2 rounded-xl">🔒 Gate Scanner Access</span>
+                </div>
+            </div>
+
+            <!-- LOGIN CARD -->
+            <div class="lg:col-span-5">
+                <div class="bg-[#0f172a] border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                    
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-2xl">🔑</span>
+                        <h2 class="text-2xl font-black text-white">Secure Access Sign In</h2>
+                    </div>
+                    <p class="text-slate-400 text-xs mb-6">Authenticate to issue dynamic tickets or manage entry gates.</p>
+
+                    <form hx-post="/login-html" hx-target="body" class="space-y-4">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300">Username</label>
+                            <input type="text" name="username" placeholder="user1 (Attendee) or org1 (Organiser)" required class="w-full mt-1.5 px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-emerald-500 outline-none text-sm text-white transition">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300">Password</label>
+                            <input type="password" name="password" placeholder="pass123 or org123" required class="w-full mt-1.5 px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-emerald-500 outline-none text-sm text-white transition">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 font-bold rounded-xl transition text-sm text-white shadow-lg shadow-emerald-600/25">
+                            Enter Secure Gate Portal
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 text-center text-xs text-slate-500">
+                        Demo Accounts: <b class="text-slate-300">user1 / pass123</b> | <b class="text-slate-300">org1 / org123</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+
+        {% if role == 'USER' %}
+        <!-- USER EVENT BROWSER -->
+        <div class="space-y-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Protected Event Catalog</span>
+                    <h1 class="text-3xl font-black text-white mt-1">Available Official Passes</h1>
+                </div>
+            </div>
+
+            <!-- EVENT GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for e_id, e in events.items() %}
+                <div class="bg-[#0f172a] border border-slate-800 rounded-2xl overflow-hidden hover:border-emerald-500/50 transition group flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-900">
+                            <img src="{{ e.image }}" alt="{{ e.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-emerald-600/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                                {{ e.badge }}
+                            </span>
+                        </div>
+
+                        <div class="p-5 space-y-2">
+                            <div class="text-xs font-semibold text-emerald-400">📅 {{ e.date }} • {{ e.time }}</div>
+                            <h3 class="text-base font-extrabold text-white leading-snug group-hover:text-emerald-400 transition">{{ e.title }}</h3>
+                            <p class="text-xs text-slate-400">📍 {{ e.venue }}</p>
+                            <p class="text-xs text-slate-500">🏙️ {{ e.city }}, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0">
+                        <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">Pass Price</span>
+                                <span class="text-lg font-black text-emerald-400">PKR {{ e.price }}</span>
+                            </div>
+
+                            <form hx-post="/buy-ticket-html/{{ e_id }}" hx-target="#pass-container">
+                                <input type="hidden" name="username" value="{{ user }}">
+                                <button type="submit" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition">
+                                    Issue Pass
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- LIVE DYNAMIC PASS CONTAINER -->
+            <div class="mt-16 bg-[#0f172a] border border-slate-800 rounded-3xl p-8 shadow-2xl">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="text-3xl">🛡️</span>
+                    <h2 class="text-2xl font-black text-white mt-1">Live Dynamic Secure Pass</h2>
+                    <p class="text-slate-400 text-xs mt-1">Event select karne ke baad aapka 20-second dynamic QR pass yahan show hoga.</p>
+                </div>
+
+                <div id="pass-container" class="flex justify-center min-h-[160px] items-center">
+                    <div class="text-center p-6 border-2 border-dashed border-slate-800 rounded-2xl w-full max-w-md">
+                        <p class="text-xs text-slate-500">No active pass generated yet.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {% else %}
+        <!-- ORGANISER GATE SCANNER (CAMERA INTEGRATED) -->
+        <div class="max-w-md mx-auto py-6">
+            <div class="bg-[#0f172a] border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5">
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center mx-auto text-xl text-emerald-400">
+                        🛡️
+                    </div>
+                    <h2 class="text-xl font-black text-white mt-2">SecureGate Scanner</h2>
+                    <p class="text-xs text-slate-400">Point phone camera at attendee QR code</p>
+                </div>
+
+                <!-- Live Camera Feed Box -->
+                <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-2">
+                    <div id="reader" class="w-full overflow-hidden rounded-xl"></div>
+                </div>
+
+                <!-- Auto-filling Form -->
+                <form id="verify-form" hx-post="/verify-ticket-html" hx-target="#scan-result" class="space-y-4">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-300">Ticket Serial ID</label>
+                        <input type="text" id="ticket_id_input" name="ticket_id" placeholder="Scanned automatically..." required class="w-full mt-1 px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-emerald-500 outline-none text-sm text-white font-mono">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-300">20-Second Live OTP Code</label>
+                        <input type="text" id="otp_code_input" name="otp_code" placeholder="Scanned automatically..." required class="w-full mt-1 px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-emerald-500 outline-none text-sm text-white font-mono">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 font-bold rounded-xl transition text-sm text-white shadow-lg shadow-emerald-600/20">
+                        Verify Entry
+                    </button>
+                </form>
+
+                <div id="scan-result"></div>
+            </div>
+        </div>
+
+        <!-- CAMERA SCANNER SCRIPT -->
+        <script>
+            function onScanSuccess(decodedText, decodedResult) {
+                // Decodes format: "TICK-1234567|OTP123"
+                if (decodedText.includes("|")) {
+                    const parts = decodedText.split("|");
+                    document.getElementById("ticket_id_input").value = parts[0];
+                    document.getElementById("otp_code_input").value = parts[1];
+                } else {
+                    document.getElementById("ticket_id_input").value = decodedText;
+                }
+
+                // Submit HTMX form automatically
+                htmx.trigger("#verify-form", "submit");
+            }
+
+            let html5QrcodeScanner = new Html5QrcodeScanner(
+                "reader", 
+                { 
+                    fps: 10, 
+                    qrbox: { width: 220, height: 220 },
+                    videoConstraints: {
+                        facingMode: "environment" // Forces rear mobile camera
+                    }
+                },
+                false
+            );
+            html5QrcodeScanner.render(onScanSuccess);
+        </script>
+        {% endif %}
+
+        {% endif %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-[#080c14] mt-20 py-8 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 SecureGate Protocol. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

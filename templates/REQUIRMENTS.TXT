@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+streamlit
+streamlit-autorefresh
+pyotp
+qrcode
+opencv-python-headless
+pillow
+requests
